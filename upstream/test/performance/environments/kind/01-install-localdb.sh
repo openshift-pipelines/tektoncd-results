@@ -31,9 +31,7 @@ NAMESPACE="tekton-pipelines"
 export SSL_INCLUDE_LOCALHOST=${SSL_INCLUDE_LOCALHOST:-"true"}
 
 echo "Installing Tekton Results (performance deployment)..."
-performance_kustomization="${ROOT}/test/performance/kustomize"
-TEKTON_RESULTS_KUSTOMIZATION="${performance_kustomization}" \
-"${ROOT}/test/e2e/01-install.sh"
+"${ROOT}/test/e2e/01-install.sh" performance
 
 echo "Applying Postgres performance tuning..."
 kubectl create configmap postgres-tuning \
@@ -54,7 +52,7 @@ cat <<EOF
 
 Tier-1 environment ready.
 
-  API_SERVER_ADDR=https://localhost:8080
+  API_SERVER_ADDR=https://localhost:${KIND_HOST_PORT:-8080}
   SSL_CERT_PATH=${SSL_CERT_PATH:-/tmp/tekton-results/ssl}
   SA_TOKEN_PATH=${SA_TOKEN_PATH:-/tmp/tekton-results/tokens}
 
